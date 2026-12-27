@@ -641,9 +641,11 @@ section[id],
 .orientacion-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.7rem;
-  margin-top: auto;
-  padding-top: 0.35rem;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block: auto;
+  padding-top: 0.5rem;
 }
 
 @media (max-width: 640px) {
