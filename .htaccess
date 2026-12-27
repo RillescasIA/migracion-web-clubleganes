@@ -4,26 +4,26 @@
 
 RewriteEngine On
 
-# 1. Forzar HTTPS y unificar a www.clubleganesclub.es
-RewriteCond %{HTTPS} !=on [OR]
+# 1. Unificar dominio sin-www -> https://www.clubleganesclub.es
+#    (nginx de Webempresa gestiona TLS; evitamos bucles RewriteCond %{HTTPS} sin proxy check)
 RewriteCond %{HTTP_HOST} ^clubleganesclub\.es$ [NC]
 RewriteRule ^ https://www.clubleganesclub.es%{REQUEST_URI} [L,R=301]
 
-# 2. Redirecciones 301 desde URLs antiguas (preserva posicionamiento en Google)
-RewriteRule ^categoria/1/nosotros/?$ /#nosotros [R=301,NE,L]
-RewriteRule ^categoria/2/pabellones/?$ /#pabellones [R=301,NE,L]
-RewriteRule ^portfolio/?$ /#actividades [R=301,NE,L]
-RewriteRule ^portfolioSingle/.*$ /#actividades [R=301,NE,L]
-RewriteRule ^web/1/Normativa/?$ /#normativa [R=301,NE,L]
-RewriteRule ^paypal/?$ /#inscripcion [R=301,NE,L]
-RewriteRule ^contacto/?$ /#contacto [R=301,NE,L]
-RewriteRule ^contactotrabaja/?$ /#contacto [R=301,NE,L]
-RewriteRule ^blog/?$ /#actividades [R=301,NE,L]
-RewriteRule ^blogPost/.*$ /#actividades [R=301,NE,L]
+# 2. Redirecciones 301 desde URLs antiguas (URL completa HTTPS para evitar salto a http://)
+RewriteRule ^categoria/1/nosotros/?$ https://www.clubleganesclub.es/#nosotros [R=301,NE,L]
+RewriteRule ^categoria/2/pabellones/?$ https://www.clubleganesclub.es/#pabellones [R=301,NE,L]
+RewriteRule ^portfolio/?$ https://www.clubleganesclub.es/#actividades [R=301,NE,L]
+RewriteRule ^portfolioSingle/.*$ https://www.clubleganesclub.es/#actividades [R=301,NE,L]
+RewriteRule ^web/1/Normativa/?$ https://www.clubleganesclub.es/#normativa [R=301,NC,NE,L]
+RewriteRule ^paypal/?$ https://www.clubleganesclub.es/#inscripcion [R=301,NE,L]
+RewriteRule ^contacto/?$ https://www.clubleganesclub.es/#contacto [R=301,NE,L]
+RewriteRule ^contactotrabaja/?$ https://www.clubleganesclub.es/#contacto [R=301,NE,L]
+RewriteRule ^blog/?$ https://www.clubleganesclub.es/#actividades [R=301,NE,L]
+RewriteRule ^blogPost/.*$ https://www.clubleganesclub.es/#actividades [R=301,NE,L]
 
-# 3. Bloquear acceso web a archivos internos/clon/scripts si existieran
-RewriteRule ^(scripts|clon_original)/ - [F,L]
-<FilesMatch "\.(md|mjs|json|gitignore)$">
+# 3. Bloquear acceso web a archivos internos/clon/scripts/copias si existieran
+RewriteRule ^(scripts|clon_original|Nueva\ WEB)/ - [F,L]
+<FilesMatch "(\.(md|mjs|json|gitignore|yaml|yml|zip|bak|tmp)$|~$|~\.[a-zA-Z0-9]+$)">
   Require all denied
 </FilesMatch>
 
@@ -33,6 +33,7 @@ RewriteRule ^(scripts|clon_original)/ - [F,L]
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
 </IfModule>
 
 # 5. Caché de navegador para recursos estáticos

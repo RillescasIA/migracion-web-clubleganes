@@ -25,12 +25,41 @@
     });
   });
 
-  // 2. Renderizado de Actividades (7 disciplinas + tarjeta de orientación para cerrar 3x3 sin huecos)
+  // 2. Renderizado / Filtrado de Actividades (respeta HTML pre-renderizado si existe)
   const activitiesGrid = document.getElementById('activities-grid');
   const filterButtons = document.querySelectorAll('.filter-tab');
+  const hasPrerenderedActivities = Boolean(activitiesGrid && activitiesGrid.children.length > 0);
+
+  function bindActivityLinks() {
+    if (!activitiesGrid) return;
+    activitiesGrid.querySelectorAll('[data-select-activity]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const select = document.getElementById('actividad');
+        const chosen = link.getAttribute('data-select-activity');
+        if (select && chosen) {
+          for (const opt of select.options) {
+            if (opt.value === chosen) {
+              select.value = chosen;
+              break;
+            }
+          }
+        }
+      });
+    });
+  }
 
   function renderActivities(categoria = 'todas') {
     if (!activitiesGrid) return;
+
+    if (hasPrerenderedActivities) {
+      activitiesGrid.querySelectorAll('[data-category]').forEach((card) => {
+        card.hidden = categoria !== 'todas' && card.getAttribute('data-category') !== categoria;
+      });
+      const extraCardEl = activitiesGrid.querySelector('.card--orientacion');
+      if (extraCardEl) extraCardEl.hidden = categoria !== 'todas';
+      return;
+    }
+
     const filtered =
       categoria === 'todas'
         ? data.actividades
@@ -45,13 +74,18 @@
         </figure>
         <div class="card-body">
           <span class="card-cat">${act.etiqueta}</span>
-          <h3>${act.nombre}</h3>
+          <h3><a href="${act.url || '#contacto'}" class="card-title-link">${act.nombre}</a></h3>
           <p class="card-level">${act.nivel}</p>
           <p class="card-desc">${act.descripcion}</p>
           <p class="card-detail">${act.detalle}</p>
-          <a href="#contacto" class="card-link" data-select-activity="${act.nombre}">
-            Consultar horarios y plazas <span aria-hidden="true">&rarr;</span>
-          </a>
+          <div class="card-actions">
+            <a href="${act.url || '#contacto'}" class="card-link">
+              Ver horarios y detalles <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="#contacto" class="card-link-secondary" data-select-activity="${act.nombre}">
+              Consultar plazas
+            </a>
+          </div>
         </div>
       </article>
     `
@@ -80,21 +114,7 @@
         : '';
 
     activitiesGrid.innerHTML = cardsHtml + extraCard;
-
-    activitiesGrid.querySelectorAll('[data-select-activity]').forEach((link) => {
-      link.addEventListener('click', () => {
-        const select = document.getElementById('actividad');
-        const chosen = link.getAttribute('data-select-activity');
-        if (select && chosen) {
-          for (const opt of select.options) {
-            if (opt.value === chosen) {
-              select.value = chosen;
-              break;
-            }
-          }
-        }
-      });
-    });
+    bindActivityLinks();
   }
 
   filterButtons.forEach((btn) => {
@@ -109,10 +129,10 @@
     });
   });
 
-  // 3. Renderizado de los 4 Pabellones
+  // 3. Renderizado de los 4 Pabellones (solo si no están pre-renderizados)
   const venuesGrid = document.getElementById('venues-grid');
   function renderVenues() {
-    if (!venuesGrid) return;
+    if (!venuesGrid || venuesGrid.children.length > 0) return;
     venuesGrid.innerHTML = data.pabellones
       .map((pab) => {
         const chips = pab.lineas.map((l) => `<span class="transit-chip">${l}</span>`).join('');
@@ -146,9 +166,9 @@
       .join('');
   }
 
-  // 4. Normativa & Equipo
+  // 4. Normativa & Equipo (solo si no están pre-renderizados)
   const rulesList = document.getElementById('rules-list');
-  if (rulesList && Array.isArray(data.normativa)) {
+  if (rulesList && rulesList.children.length === 0 && Array.isArray(data.normativa)) {
     rulesList.innerHTML = data.normativa
       .map(
         (item, idx) => `
@@ -162,7 +182,7 @@
   }
 
   const teamGrid = document.getElementById('team-grid');
-  if (teamGrid && Array.isArray(data.equipo)) {
+  if (teamGrid && teamGrid.children.length === 0 && Array.isArray(data.equipo)) {
     teamGrid.innerHTML = data.equipo
       .map(
         (m) => `
@@ -342,7 +362,7 @@
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify({
               access_key: web3Key,
-              subject: `[Web Club Leganés] ${payload.motivo} - ${payload.nombre}`,
+              subject: `[Web CLC] ${payload.motivo} - ${payload.nombre}`,
               from_name: payload.nombre,
               replyto: payload.email,
               Nombre: payload.nombre,
@@ -404,6 +424,36 @@
   const yearEl = document.getElementById('current-year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  renderActivities('todas');
+  // Preselección desde query params (?actividad=...&motivo=...)
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const qAct = params.get('actividad');
+    const qMotivo = params.get('motivo');
+    if (qAct && activitySelect) {
+      for (const opt of activitySelect.options) {
+        if (opt.value === qAct) {
+          activitySelect.value = qAct;
+          break;
+        }
+      }
+    }
+    if (qMotivo) {
+      const motivoSelect = document.getElementById('motivo');
+      if (motivoSelect) {
+        for (const opt of motivoSelect.options) {
+          if (opt.value === qMotivo) {
+            motivoSelect.value = qMotivo;
+            break;
+          }
+        }
+      }
+    }
+  } catch {}
+
+  if (hasPrerenderedActivities) {
+    bindActivityLinks();
+  } else {
+    renderActivities('todas');
+  }
   renderVenues();
 })();

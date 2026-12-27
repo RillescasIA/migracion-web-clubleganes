@@ -166,7 +166,7 @@ $hits[] = $now;
 @file_put_contents($rateFile, json_encode($hits));
 
 // 8. Envío limpio compatible con SPF/DKIM/DMARC (From del propio dominio + Reply-To del usuario)
-$subject = "=?UTF-8?B?" . base64_encode("[Web Club Leganés] {$motivo} - {$nombre}") . "?=";
+$subject = "=?UTF-8?B?" . base64_encode("[Web CLC] {$motivo} - {$nombre}") . "?=";
 $body = implode("\r\n", [
     "Nueva solicitud recibida desde la web de Club Leganés Club:",
     "------------------------------------------------------------",

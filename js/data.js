@@ -23,6 +23,7 @@ window.CLC_DATA = {
   actividades: [
     {
       id: "gimnasia-artistica",
+      url: "/gimnasia-artistica-trampolin-leganes/",
       num: "01",
       destacada: true,
       nombre: "Gimnasia Artística y Trampolín",
@@ -37,6 +38,7 @@ window.CLC_DATA = {
     },
     {
       id: "pilates",
+      url: "/pilates-leganes/",
       num: "02",
       nombre: "Pilates",
       categoria: "cuerpo-mente",
@@ -50,6 +52,7 @@ window.CLC_DATA = {
     },
     {
       id: "yoga",
+      url: "/yoga-leganes/",
       num: "03",
       nombre: "Yoga",
       categoria: "cuerpo-mente",
@@ -63,6 +66,7 @@ window.CLC_DATA = {
     },
     {
       id: "interval-fitness",
+      url: "/interval-fitness-leganes/",
       num: "04",
       nombre: "Interval Fitness",
       categoria: "fitness",
@@ -76,6 +80,7 @@ window.CLC_DATA = {
     },
     {
       id: "spinning",
+      url: "/spinning-leganes/",
       num: "05",
       nombre: "Spinning / Ciclo Indoor",
       categoria: "fitness",
@@ -89,6 +94,7 @@ window.CLC_DATA = {
     },
     {
       id: "aerobic",
+      url: "/aerobic-leganes/",
       num: "06",
       nombre: "Aeróbic",
       categoria: "fitness",
@@ -102,6 +108,7 @@ window.CLC_DATA = {
     },
     {
       id: "aquagym",
+      url: "/aquagym-leganes/",
       num: "07",
       nombre: "Aquagym / Aquaerobic",
       categoria: "gimnasia",
