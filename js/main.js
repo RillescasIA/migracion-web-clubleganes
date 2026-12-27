@@ -97,15 +97,38 @@
         ? `
       <aside class="card card--orientacion">
         <div class="card-body">
-          <span class="card-cat" style="color: #9ed4f5;">Te ayudamos a elegir</span>
-          <h3>¿No sabes qué grupo encaja mejor contigo?</h3>
-          <p class="card-desc">Escríbenos y te indicamos los horarios con plaza libre en tu pabellón más cercano en Leganés.</p>
-          <div style="margin-top: auto; display: flex; flex-direction: column; gap: 0.65rem;">
+          <div>
+            <span class="card-cat" style="color: #9ed4f5;">Te ayudamos a elegir</span>
+            <h3>¿No sabes qué grupo encaja mejor contigo?</h3>
+            <p class="card-desc">Escríbenos y te indicamos los horarios con plaza libre en tu pabellón más cercano en Leganés, o consulta directamente las clases de cada sede:</p>
+          </div>
+          <div class="orientacion-grid">
+            <a href="/pabellon-europa-leganes/" class="orientacion-venue-link">
+              <strong>Pabellón Europa</strong>
+              <span>El Carrascal · 7 disciplinas (mañana y tarde)</span>
+            </a>
+            <a href="/pabellon-blanca-ares-leganes/" class="orientacion-venue-link">
+              <strong>Pabellón Blanca Ares</strong>
+              <span>Plaza Mayor · Pilates y Gimnasia Artística</span>
+            </a>
+            <a href="/pabellon-la-fortuna-leganes/" class="orientacion-venue-link">
+              <strong>Pabellón La Fortuna</strong>
+              <span>La Fortuna · Pilates, Zumba y Aeróbic</span>
+            </a>
+            <a href="/pabellon-olimpia-leganes/" class="orientacion-venue-link">
+              <strong>Pabellón Olimpia</strong>
+              <span>San Nicasio · Pilates y Aquagym</span>
+            </a>
+          </div>
+          <div class="orientacion-actions">
             <a href="${data.club.whatsappHref}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">
               Preguntar por WhatsApp
             </a>
             <a href="#pabellones" class="btn btn-light btn-sm">
               Ver PDFs por pabellón
+            </a>
+            <a href="#contacto" class="btn btn-outline btn-sm" style="color: #ffffff; border-color: rgba(255,255,255,0.4);">
+              Enviar consulta
             </a>
           </div>
         </div>
