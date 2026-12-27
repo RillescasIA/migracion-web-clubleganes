@@ -143,7 +143,7 @@
           <span class="venue-zone">${pab.zona}</span>
         </figure>
         <div class="venue-body">
-          <h3>${pab.nombre}</h3>
+          <h3><a href="${pab.url || '#pabellones'}" class="card-title-link">${pab.nombre}</a></h3>
           <p class="venue-address">${pab.direccion}</p>
           <ul class="venue-meta">
             <li><strong>Lunes a viernes:</strong> ${pab.horarioLV}</li>
@@ -152,6 +152,9 @@
           </ul>
           <div class="transit-list">${chips}</div>
           <div class="venue-actions">
+            <a href="${pab.url || '#pabellones'}" class="btn btn-primary btn-sm">
+              Ver horarios y clases
+            </a>
             <a href="${pab.pdfUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-blue btn-sm">
               Ver PDF actividades
             </a>

@@ -125,6 +125,7 @@ window.CLC_DATA = {
   pabellones: [
     {
       id: "europa",
+      url: "/pabellon-europa-leganes/",
       num: "01",
       nombre: "Pabellón Europa",
       zona: "El Carrascal · Sede principal",
@@ -140,6 +141,7 @@ window.CLC_DATA = {
     },
     {
       id: "blanca-ares",
+      url: "/pabellon-blanca-ares-leganes/",
       num: "02",
       nombre: "Pabellón Blanca Ares",
       zona: "Centro · Plaza Mayor",
@@ -155,6 +157,7 @@ window.CLC_DATA = {
     },
     {
       id: "fortuna",
+      url: "/pabellon-la-fortuna-leganes/",
       num: "03",
       nombre: "Pabellón La Fortuna",
       zona: "Barrio de La Fortuna",
@@ -170,6 +173,7 @@ window.CLC_DATA = {
     },
     {
       id: "olimpia",
+      url: "/pabellon-olimpia-leganes/",
       num: "04",
       nombre: "Pabellón Olimpia",
       zona: "Barrio de San Nicasio",
